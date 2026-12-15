@@ -1,0 +1,375 @@
+/* =========================
+   BEAUTYGLOW SALON WEBSITE
+   Main Stylesheet
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --navy: #172B4D;
+    --navy-light: #263F64;
+    --cream: #F8F5EF;
+    --white: #FFFFFF;
+    --gold: #C5A46D;
+    --text: #344054;
+    --muted: #777F8C;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+.header {
+    background: var(--white);
+    padding: 20px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-btn {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+}
+
+.btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.btn-outline {
+    border: 1px solid var(--navy);
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: var(--cream);
+    padding: 85px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 5vw, 68px);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 500px;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    margin-top: 35px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.hero-note span {
+    color: var(--gold);
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: var(--white);
+    padding: 15px 22px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-label strong {
+    color: var(--navy);
+}
+
+.image-label span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SERVICES SECTION */
+
+.services-section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.section-heading h2,
+.why-section h2,
+.cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    padding: 35px 25px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(23, 43, 77, 0.08);
+    border-color: var(--gold);
+}
+.service-icon {
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.services-link {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.services-link a {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* WHY CHOOSE US */
+
+.why-section {
+    background: var(--cream);
+    padding: 80px 0;
+}
+
+.why-content {
+    text-align: center;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.why-grid h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.why-grid p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* CALL TO ACTION */
+
+.cta-section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.cta-section h2 {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 60px 0 20px;
+}
+
+.footer .logo {
+    color: var(--white);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-content h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.footer-content p {
+    color: #C7CFDA;
+    font-size: 14px;
+}
+
+.footer-content a:not(.logo) {
+    display: block;
+    color: #C7CFDA;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-content a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #40516A;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #C7CFDA;
+}
