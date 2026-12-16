@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | BeautyGlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">BeautyGlow</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="customer-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+</header>
+
+<main class="section">
+    <div class="section-heading">
+        <h2>My Appointments</h2>
+        <p>View your appointment details and booking status.</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table id="bookingsTable">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="bookingsList"></tbody>
+        </table>
+    </div>
+
+    <p id="emptyMessage"></p>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 BeautyGlow Salon. All rights reserved.</p>
+</footer>
+
+<script src="js/storage.js"></script>
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+if (!currentUser) {
+    window.location.href = "login.html";
+} else {
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    const myBookings = bookings.filter(
+        booking => booking.customerEmail === currentUser.email
+    );
+
+    const list = document.getElementById("bookingsList");
+
+    if (myBookings.length === 0) {
+        document.getElementById("emptyMessage").textContent =
+            "You have no appointments yet.";
+    } else {
+        myBookings.forEach(booking => {
+            const row = document.createElement("tr");
+
+            [booking.service, booking.date, booking.time, booking.status]
+                .forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+            list.appendChild(row);
+        });
+    }
+}
+</script>
+
+</body>
+</html>

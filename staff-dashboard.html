@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | BeautyGlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">BeautyGlow</a>
+        <div class="nav-links">
+            <a href="staff-dashboard.html">Dashboard</a>
+            <a href="services.html">Services</a>
+        </div>
+        <button class="btn btn-primary" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main class="section">
+    <div class="section-heading">
+        <h2>Staff Dashboard</h2>
+        <p>Manage customer appointments.</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="staffBookings"></tbody>
+        </table>
+    </div>
+    <p id="staffMessage"></p>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 BeautyGlow Salon. All rights reserved.</p>
+</footer>
+
+<script src="js/staff.js"></script>
+</body>
+</html>

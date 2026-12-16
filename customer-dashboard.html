@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | BeautyGlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">BeautyGlow</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="my-bookings.html">My Bookings</a>
+        </div>
+        <button class="btn btn-primary" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main class="section">
+    <div class="section-heading">
+        <h2>Customer Dashboard</h2>
+        <p id="welcomeMessage">Welcome to BeautyGlow!</p>
+    </div>
+
+    <div class="services-grid">
+        <article class="service-card">
+            <h3>Book Appointment</h3>
+            <p>Choose your favorite beauty service and book a visit.</p>
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+        </article>
+
+        <article class="service-card">
+            <h3>My Bookings</h3>
+            <p>View and manage your appointments.</p>
+            <a href="my-bookings.html" class="btn btn-primary">View Bookings</a>
+        </article>
+
+        <article class="service-card">
+            <h3>Our Services</h3>
+            <p>Explore all available salon services and prices.</p>
+            <a href="services.html" class="btn btn-primary">Explore</a>
+        </article>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 BeautyGlow Salon. All rights reserved.</p>
+</footer>
+
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+if (currentUser) {
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + currentUser.name + "!";
+} else {
+    window.location.href = "login.html";
+}
+
+function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

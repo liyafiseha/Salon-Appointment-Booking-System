@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | BeautyGlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">BeautyGlow</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="customer-dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+</header>
+
+<main class="section">
+    <div class="section-heading">
+        <h2>Book Your Appointment</h2>
+        <p>Choose your preferred service, date and time.</p>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+
+        <label for="service">Select Service</label>
+        <select id="service" required>
+            <option value="">Choose a service</option>
+            <option value="Hair Styling">Hair Styling - 500 ETB</option>
+            <option value="Makeup">Makeup - 800 ETB</option>
+            <option value="Manicure">Manicure - 300 ETB</option>
+            <option value="Pedicure">Pedicure - 400 ETB</option>
+            <option value="Facial Treatment">Facial Treatment - 600 ETB</option>
+            <option value="Hair Coloring">Hair Coloring - 1000 ETB</option>
+        </select>
+
+        <label for="date">Appointment Date</label>
+        <input type="date" id="date" required>
+
+        <label for="time">Appointment Time</label>
+        <input type="time" id="time" required>
+
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" rows="4"
+            placeholder="Any special requests?"></textarea>
+
+        <button type="submit" class="btn btn-primary">
+            Confirm Booking
+        </button>
+
+        <p id="bookingMessage"></p>
+    </form>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 BeautyGlow Salon. All rights reserved.</p>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/booking.js"></script>
+
+</body>
+</html>
