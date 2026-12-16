@@ -2,53 +2,66 @@ function displayAdminDashboard() {
     const users = JSON.parse(localStorage.getItem("users")) || [];
     const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
 
-    // Count customers
+    // Customer statistics
     const customers = users.filter(user => user.role === "customer");
 
     document.getElementById("totalCustomers").textContent =
         customers.length;
 
-    // Count appointments
     document.getElementById("totalAppointments").textContent =
         bookings.length;
 
-    // Count pending appointments
-    const pending = bookings.filter(
-        booking => booking.status === "Pending"
-    );
-
     document.getElementById("pendingAppointments").textContent =
-        pending.length;
+        bookings.filter(b => b.status === "Pending").length;
 
-    // Display all appointments
-    const table = document.getElementById("adminBookings");
-    table.innerHTML = "";
+    // Display appointments
+    const bookingTable = document.getElementById("adminBookings");
+    bookingTable.innerHTML = "";
 
     if (bookings.length === 0) {
-        table.innerHTML =
+        bookingTable.innerHTML =
             "<tr><td colspan='5'>No appointments found.</td></tr>";
-        return;
+    } else {
+        bookings.forEach(booking => {
+            const row = document.createElement("tr");
+
+            [
+                booking.customerName,
+                booking.service,
+                booking.date,
+                booking.time,
+                booking.status
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            bookingTable.appendChild(row);
+        });
     }
 
-    bookings.forEach(booking => {
-        const row = document.createElement("tr");
+    // Display registered customers
+    const customerTable = document.getElementById("adminCustomers");
+    customerTable.innerHTML = "";
 
-        const details = [
-            booking.customerName,
-            booking.service,
-            booking.date,
-            booking.time,
-            booking.status
-        ];
+    if (customers.length === 0) {
+        customerTable.innerHTML =
+            "<tr><td colspan='3'>No customers registered.</td></tr>";
+    } else {
+        customers.forEach(customer => {
+            const row = document.createElement("tr");
 
-        details.forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
+            [customer.name, customer.email, customer.phone]
+                .forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+            customerTable.appendChild(row);
         });
-
-        table.appendChild(row);
-    });
+    }
 }
 
 function logout() {

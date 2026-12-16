@@ -49,5 +49,13 @@
 </footer>
 
 <script src="js/staff.js"></script>
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+if (!currentUser || currentUser.role !== "staff") {
+    alert("Access denied! Staff only.");
+    window.location.href = "login.html";
+}
+</script>
 </body>
 </html>
