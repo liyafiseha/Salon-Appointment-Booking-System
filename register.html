@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | BeautyGlow Salon</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -12,46 +13,74 @@
 <header class="header">
     <nav class="navbar">
         <a href="index.html" class="logo">BeautyGlow</a>
+
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="contact.html">Contact</a>
         </div>
+
         <a href="login.html" class="btn btn-primary">Login</a>
     </nav>
 </header>
 
-<main class="section">
-    <div class="section-heading">
-        <h2>Create Your Account</h2>
-        <p>Join BeautyGlow Salon and book your beauty appointments.</p>
+<main class="register-page">
+
+    <div class="register-container">
+
+        <div class="register-heading">
+            <h1>Create Your Account</h1>
+            <p>Join BeautyGlow Salon and book your beauty appointments.</p>
+        </div>
+
+        <form id="registerForm" class="register-form">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required
+                    placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required
+                    placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required
+                    placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required
+                    minlength="6" placeholder="At least 6 characters">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required
+                    placeholder="Confirm your password">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+
+            <p id="registerMessage"></p>
+
+        </form>
+
+        <p class="register-login-link">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
     </div>
 
-    <form id="registerForm" class="booking-form">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" required placeholder="Enter your full name">
-
-        <label for="email">Email Address</label>
-        <input type="email" id="email" required placeholder="Enter your email">
-
-        <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" required placeholder="Enter your phone number">
-
-        <label for="password">Password</label>
-        <input type="password" id="password" required minlength="6" placeholder="At least 6 characters">
-
-        <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" required placeholder="Confirm your password">
-
-        <button type="submit" class="btn btn-primary">Create Account</button>
-
-        <p id="registerMessage"></p>
-    </form>
-
-    <p style="text-align:center;">
-        Already have an account? <a href="login.html">Login here</a>
-    </p>
 </main>
 
 <footer class="footer">
@@ -60,5 +89,6 @@
 
 <script src="js/storage.js"></script>
 <script src="js/auth.js"></script>
+
 </body>
 </html>

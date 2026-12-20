@@ -12,42 +12,91 @@
 <header>
     <nav class="navbar">
         <a href="index.html" class="logo">BeautyGlow</a>
+
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="contact.html">Contact</a>
         </div>
+
         <a href="login.html" class="btn">Login</a>
     </nav>
 </header>
 
-<main>
-    <section class="section">
-        <div class="section-heading">
-            <h1>Contact Us</h1>
-            <p>We would love to hear from you!</p>
+<main class="contact-page">
+
+    <div class="contact-heading">
+        <span>WE ARE HERE FOR YOU</span>
+        <h1>Let's Talk Beauty</h1>
+        <p>Have a question or need assistance? We'd love to hear from you.</p>
+    </div>
+
+    <section class="contact-card">
+
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>
+                Your beauty journey matters to us.
+                Send us a message and our team will be happy to help.
+            </p>
+
+            <div class="contact-detail">
+                <strong>Our Promise</strong>
+                <p>Personal care, beautiful experiences, and friendly service.</p>
+            </div>
+
+            <div class="contact-detail">
+                <strong>BeautyGlow Salon</strong>
+                <p>We look forward to hearing from you!</p>
+            </div>
         </div>
 
-        <div class="booking-form">
-            <form id="contactForm">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" required>
+        <div class="contact-form-area">
+            <h2>Send Us a Message</h2>
+            <p class="form-subtitle">Fill in the details below.</p>
 
-                <label for="email">Email Address</label>
-                <input type="email" id="email" required>
+            <form id="contactForm" class="contact-form">
 
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" required>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name" required>
+                </div>
 
-                <label for="message">Your Message</label>
-                <textarea id="message" rows="5" required></textarea>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email" required>
+                </div>
 
-                <button type="submit" class="btn">Send Message</button>
-                <p id="contactMessage"></p>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject"
+                        placeholder="What is your message about?"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" rows="5"
+                        placeholder="Write your message here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn contact-submit">
+                    Send Message
+                </button>
+
+                <p id="contactMessage" class="contact-message"></p>
+
             </form>
         </div>
+
     </section>
+
 </main>
 
 <footer>
@@ -57,8 +106,10 @@
 <script>
 document.getElementById("contactForm").addEventListener("submit", function(event) {
     event.preventDefault();
+
     document.getElementById("contactMessage").textContent =
         "Thank you! Your message has been received.";
+
     this.reset();
 });
 </script>

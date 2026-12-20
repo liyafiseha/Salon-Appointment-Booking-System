@@ -9,9 +9,10 @@
 </head>
 <body>
 
-<header class="header">
+<header>
     <nav class="navbar">
         <a href="index.html" class="logo">BeautyGlow</a>
+
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="services.html">Services</a>
@@ -20,44 +21,65 @@
     </nav>
 </header>
 
-<main class="section">
-    <div class="section-heading">
-        <h2>Book Your Appointment</h2>
-        <p>Choose your preferred service, date and time.</p>
+<main class="appointment-page">
+
+    <div class="appointment-heading">
+        <span>YOUR BEAUTY JOURNEY STARTS HERE</span>
+        <h1>Book Your Appointment</h1>
+        <p>Choose your favorite service and let us take care of you.</p>
     </div>
 
-    <form id="bookingForm" class="booking-form">
+    <section class="appointment-card">
 
-        <label for="service">Select Service</label>
-        <select id="service" required>
-            <option value="">Choose a service</option>
-            <option value="Hair Styling">Hair Styling - 500 ETB</option>
-            <option value="Makeup">Makeup - 800 ETB</option>
-            <option value="Manicure">Manicure - 300 ETB</option>
-            <option value="Pedicure">Pedicure - 400 ETB</option>
-            <option value="Facial Treatment">Facial Treatment - 600 ETB</option>
-            <option value="Hair Coloring">Hair Coloring - 1000 ETB</option>
-        </select>
+        <div class="appointment-top">
+            <h2>Reserve Your Visit</h2>
+            <p>Please complete the details below.</p>
+        </div>
 
-        <label for="date">Appointment Date</label>
-        <input type="date" id="date" required>
+        <form id="bookingForm" class="appointment-form">
 
-        <label for="time">Appointment Time</label>
-        <input type="time" id="time" required>
+            <div class="form-group">
+                <label for="service">Select Your Service</label>
+                <select id="service" required>
+                    <option value="">Choose a service</option>
+                    <option value="Hair Styling">Hair Styling</option>
+                    <option value="Makeup">Makeup</option>
+                    <option value="Manicure">Manicure</option>
+                    <option value="Pedicure">Pedicure</option>
+                    <option value="Facial Treatment">Facial Treatment</option>
+                    <option value="Hair Coloring">Hair Coloring</option>
+                </select>
+            </div>
 
-        <label for="notes">Additional Notes</label>
-        <textarea id="notes" rows="4"
-            placeholder="Any special requests?"></textarea>
+            <div class="form-group">
+                <label for="date">Appointment Date</label>
+                <input type="date" id="date" required>
+            </div>
 
-        <button type="submit" class="btn btn-primary">
-            Confirm Booking
-        </button>
+            <div class="form-group">
+                <label for="time">Appointment Time</label>
+                <input type="time" id="time" required>
+            </div>
 
-        <p id="bookingMessage"></p>
-    </form>
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" rows="4"
+                    placeholder="Any special requests?"></textarea>
+            </div>
+
+            <button type="submit" class="btn appointment-submit">
+                Confirm Booking
+            </button>
+
+            <p id="bookingMessage" class="booking-message"></p>
+
+        </form>
+
+    </section>
+
 </main>
 
-<footer class="footer">
+<footer>
     <p>&copy; 2026 BeautyGlow Salon. All rights reserved.</p>
 </footer>
 
